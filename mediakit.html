@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <title>Stayditorial | Media Kit &amp; Portfolio</title>
+    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           EDITORIAL MEDIA KIT — PRINT-INSPIRED CSS
+           No rounded SaaS cards, no drop shadows,
+           no gradients, no emojis. Pure typography,
+           hairline rules, and architectural space.
+        ========================================= */
+        :root {
+            --paper: #FAF9F6;
+            --paper-warm: #F2EFE9;
+            --ink: #161616;
+            --ink-soft: #4A4640;
+            --ink-muted: #787268;
+            --rule: #DFDBD3;
+            --rule-dark: #161616;
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body.media-kit-page {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            overflow-x: clip;
+        }
+
+        .mk-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .mk-kicker {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin: 0;
+        }
+
+        /* =========================================
+           MASTHEAD / ISSUE COVER HEADER
+        ========================================= */
+        .print-wordmark {
+            display: none;
+        }
+
+        .mk-masthead {
+            padding: 4rem 0 3.5rem;
+        }
+
+        .mk-masthead-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 4rem;
+            align-items: end;
+        }
+
+        .mk-title {
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 5.2vw, 5.2rem);
+            font-weight: 400;
+            line-height: 1.03;
+            letter-spacing: -0.025em;
+            margin: 0;
+        }
+
+        .mk-title em {
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .mk-lead-col {
+            padding-bottom: 0.35rem;
+        }
+
+        .mk-lead {
+            font-size: 0.98rem;
+            line-height: 1.75;
+            color: var(--ink-soft);
+            font-weight: 300;
+            margin: 0 0 1.5rem;
+        }
+
+        .mk-scroll-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink);
+            border-bottom: 1px solid var(--rule-dark);
+            padding-bottom: 0.35rem;
+        }
+
+        /* =========================================
+           01. SCROLL-DRIVEN PORTRAIT & CALLOUT NOTES
+        ========================================= */
+        .story-scroll-track {
+            position: relative;
+            height: 255vh;
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            background-color: var(--paper-warm);
+        }
+
+        .story-sticky-stage {
+            position: sticky;
+            top: 68px;
+            height: calc(100vh - 68px);
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stage-meta-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .portrait-stage-wrapper {
+            position: relative;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 0;
+            margin: 1rem 0;
+        }
+
+        .portrait-frame {
+            position: relative;
+            width: clamp(270px, 34vw, 430px);
+            aspect-ratio: 2 / 3;
+            max-height: 68vh;
+            overflow: hidden;
+            background-color: #E5E0D7;
+            /* Sharp architectural 90-degree print edges */
+            border-radius: 0;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 35%;
+            display: block;
+            transform: scale(1.00);
+            will-change: transform;
+        }
+
+        /* Delicate editorial pin dots on the photo (Klaudia left, Szymon right) */
+        .person-pin {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 1.5px solid var(--ink);
+            z-index: 4;
+            opacity: 0;
+            will-change: opacity;
+        }
+
+        .pin-szymon {
+            top: 32%;
+            right: 20%;
+        }
+
+        .pin-klaudia {
+            top: 35%;
+            left: 32%;
+        }
+
+        /* Editorial Margin Callout Notes (Smooth pure-opacity emergence, zero jump) */
+        .editorial-note {
+            position: absolute;
+            width: clamp(270px, 27vw, 355px);
+            background: var(--paper);
+            border: 1px solid var(--ink);
+            border-radius: 0;
+            padding: 1.6rem 1.75rem;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            will-change: opacity;
+        }
+
+        /* Crisp horizontal hairline leader connecting note toward portrait */
+        .editorial-note::before {
+            content: '';
+            position: absolute;
+            height: 1px;
+            width: 44px;
+            background: var(--ink);
+            top: 36%;
+        }
+
+        .editorial-note::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--ink);
+            top: calc(36% - 2px);
+        }
+
+        /* Szymon's Note — Right of portrait */
+        .note-szymon {
+            right: 0;
+            top: 14%;
+        }
+
+        .note-szymon::before {
+            left: -45px;
+        }
+
+        .note-szymon::after {
+            left: -48px;
+        }
+
+        /* Klaudia's Note — Left of portrait */
+        .note-klaudia {
+            left: 0;
+            bottom: 12%;
+        }
+
+        .note-klaudia::before {
+            right: -45px;
+            top: 42%;
+        }
+
+        .note-klaudia::after {
+            right: -48px;
+            top: calc(42% - 2px);
+        }
+
+        .note-index {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .note-name {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .note-role-code {
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .note-quote {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--ink);
+            margin: 0 0 1rem;
+        }
+
+        .note-footnote {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Minimal linear progress indicator along bottom of stage */
+        .stage-footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .stage-step-labels {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .stage-step-labels span {
+            transition: color 0.3s ease;
+        }
+
+        .stage-step-labels span.active {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .stage-rule-track {
+            flex: 1;
+            max-width: 240px;
+            height: 1px;
+            background: var(--rule);
+            position: relative;
+        }
+
+        .stage-rule-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 1px;
+            width: 0%;
+            background: var(--ink);
+            transition: width 0.15s linear;
+        }
+
+        /* =========================================
+           02. AUDIENCE & REACH LEDGER (LIVE SYNCED)
+        ========================================= */
+        .mk-section {
+            padding: 6.5rem 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .mk-section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid var(--rule-dark);
+            margin-bottom: 0;
+        }
+
+        .mk-section-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 3.4vw, 3.1rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 0.6rem 0 0;
+            letter-spacing: -0.02em;
+        }
+
+        .mk-verified-stamp {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            padding-bottom: 0.25rem;
+        }
+
+        /* Architectural 4-Column Ruled Ledger (Zero Rounded Boxes) */
+        .kpi-ledger {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .kpi-card {
+            padding: 3rem 2.25rem 2.75rem 0;
+            border-right: 1px solid var(--rule);
+            padding-left: 2.25rem;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .kpi-card:first-child {
+            padding-left: 0;
+        }
+
+        .kpi-card:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .kpi-card.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .kpi-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .kpi-delta {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+        }
+
+        .kpi-value {
+            font-family: var(--sans);
+            font-size: clamp(2.25rem, 3.2vw, 3.2rem);
+            font-weight: 300;
+            color: var(--ink);
+            line-height: 1.05;
+            margin-bottom: 1rem;
+            font-variant-numeric: lining-nums tabular-nums;
+            letter-spacing: -0.03em;
+        }
+
+        .kpi-subtext {
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--ink-muted);
+            font-weight: 300;
+            margin: 0;
+        }
+
+        /* Editorial Two-Column Audience Spread */
+        .dossier-spread {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 4rem;
+        }
+
+        .dossier-col {
+            padding-right: 3.5rem;
+            border-right: 1px solid var(--rule);
+        }
+
+        .dossier-col:last-child {
+            padding-right: 0;
+            padding-left: 3.5rem;
+            border-right: none;
+        }
+
+        .dossier-subhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 2rem;
+        }
+
+        .dossier-subhead h3 {
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .dossier-subhead span {
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        /* Sharp 2px Editorial Bars */
+        .bar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .bar-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.55rem;
+        }
+
+        .market-label {
+            font-size: 0.9rem;
+            color: var(--ink);
+            font-weight: 400;
+        }
+
+        .market-val {
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--ink);
+            font-variant-numeric: lining-nums tabular-nums;
+            letter-spacing: -0.01em;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 2px;
+            background: var(--rule);
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--ink);
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Channels Colophon Table */
+        .channel-table {
+            border-top: 1px solid var(--rule);
+        }
+
+        .handle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 1.15rem 0;
+            border-bottom: 1px solid var(--rule);
+            text-decoration: none;
+            color: var(--ink);
+            transition: opacity 0.25s ease;
+        }
+
+        .handle-item:hover {
+            opacity: 0.6;
+        }
+
+        .handle-name {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .handle-desc {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            font-weight: 300;
+        }
+
+        .handle-stat {
+            text-align: right;
+        }
+
+        .channel-count {
+            font-family: var(--sans);
+            font-weight: 300;
+            font-size: 1.15rem;
+            display: block;
+            font-variant-numeric: lining-nums tabular-nums;
+            letter-spacing: -0.02em;
+        }
+
+        .handle-stat span {
+            font-size: 0.65rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        /* Demographics Right Column: Gender Split & Age Ledger */
+        .gender-split-numbers {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.75rem;
+        }
+
+        .gender-big {
+            font-family: var(--sans);
+            font-size: 1.85rem;
+            font-weight: 300;
+            line-height: 1;
+            font-variant-numeric: lining-nums tabular-nums;
+            letter-spacing: -0.03em;
+        }
+
+        .gender-big small {
+            font-family: var(--sans);
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-left: 0.5rem;
+        }
+
+        .gender-rule {
+            display: flex;
+            height: 3px;
+            width: 100%;
+            margin-bottom: 2.5rem;
+        }
+
+        .gender-rule-women {
+            width: 91.7%;
+            background: var(--ink);
+        }
+
+        .gender-rule-men {
+            width: 8.3%;
+            background: #C9C3B8;
+        }
+
+        .age-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.25rem;
+            padding: 1.75rem 0;
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 1.75rem;
+        }
+
+        .age-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .age-bar-wrap {
+            height: 76px;
+            display: flex;
+            align-items: flex-end;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .age-bar {
+            width: 100%;
+            background: #D5D0C6;
+            height: 0%;
+            transition: height 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .age-bar.prime {
+            background: var(--ink);
+        }
+
+        .age-pct {
+            font-family: var(--sans);
+            font-size: 0.92rem;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 0.2rem;
+            font-variant-numeric: lining-nums tabular-nums;
+            letter-spacing: -0.01em;
+        }
+
+        .age-range {
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            color: var(--ink-muted);
+        }
+
+        .editorial-insight-caption {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.02rem;
+            line-height: 1.65;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+        /* =========================================
+           03. SELECTED VISUAL PROOF & PARTNERSHIPS
+        ========================================= */
+        .contact-sheet {
+            display: grid;
+            grid-template-columns: 0.8fr 1.5fr 0.8fr;
+            gap: 1.75rem;
+            margin-top: 3.25rem;
+            align-items: start;
+        }
+
+        .contact-item {
+            margin: 0;
+        }
+
+        .contact-item img {
+            width: 100%;
+            display: block;
+            border-radius: 0;
+            object-fit: cover;
+        }
+
+        .contact-item.landscape img {
+            aspect-ratio: 3 / 2;
+        }
+
+        .contact-item.portrait img {
+            aspect-ratio: 4 / 5;
+        }
+
+        .contact-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid var(--rule);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            line-height: 1.45;
+        }
+
+        .partners-strip {
+            margin-top: 4.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--rule);
+        }
+
+        .partners-list {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 2.5rem;
+            row-gap: 0.85rem;
+            margin-top: 1.25rem;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--ink);
+        }
+
+        /* =========================================
+           04. WAYS WE COLLABORATE (DELIVERABLES)
+        ========================================= */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3.5rem;
+            margin-top: 3.5rem;
+        }
+
+        .service-item {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--rule);
+        }
+
+        .service-num {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--ink-muted);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .service-item h3 {
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            font-weight: 400;
+            margin: 0 0 0.9rem;
+            line-height: 1.25;
+        }
+
+        .service-item p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--ink-soft);
+            font-weight: 300;
+            margin: 0;
+        }
+
+        /* =========================================
+           CLOSING COLOPHON / CTA
+        ========================================= */
+        .mk-closing {
+            padding: 6.5rem 0 7rem;
+            text-align: center;
+        }
+
+        .mk-closing h2 {
+            font-family: var(--serif);
+            font-size: clamp(2.2rem, 4vw, 3.6rem);
+            font-weight: 400;
+            line-height: 1.12;
+            margin: 0.85rem auto 1.25rem;
+            max-width: 720px;
+            letter-spacing: -0.02em;
+        }
+
+        .mk-closing p {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: var(--ink-soft);
+            font-weight: 300;
+            max-width: 540px;
+            margin: 0 auto 2.75rem;
+        }
+
+        .mk-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .mk-btn {
+            display: inline-block;
+            padding: 1rem 2.25rem;
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 0;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .mk-btn.solid {
+            background: var(--ink);
+            color: var(--paper);
+            border: 1px solid var(--ink);
+        }
+
+        .mk-btn.solid:hover {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .mk-btn.outline {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+        }
+
+        .mk-btn.outline:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        /* =========================================
+           RESPONSIVE BREAKPOINTS
+        ========================================= */
+        @media (max-width: 1100px) {
+            .mk-container {
+                padding: 0 2rem;
+            }
+            .mk-masthead-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .kpi-ledger {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .kpi-card {
+                padding: 2.25rem 1.75rem;
+                border-bottom: 1px solid var(--rule);
+            }
+            .kpi-card:nth-child(odd) {
+                padding-left: 0;
+            }
+            .kpi-card:nth-child(even) {
+                border-right: none;
+                padding-right: 0;
+            }
+            .dossier-spread {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+            .dossier-col {
+                padding-right: 0;
+                border-right: none;
+            }
+            .dossier-col:last-child {
+                padding-left: 0;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .story-scroll-track {
+                height: 145vh;
+            }
+            .story-sticky-stage {
+                top: 58px;
+                height: calc(100vh - 58px);
+                padding: 1.1rem 1.25rem 1.25rem;
+            }
+            .portrait-frame {
+                width: min(86vw, 350px);
+                max-height: 62vh;
+            }
+            .editorial-note {
+                width: min(88vw, 330px);
+                padding: 1.1rem 1.2rem;
+                background: rgba(250, 249, 246, 0.94);
+            }
+            .editorial-note::before,
+            .editorial-note::after {
+                display: none;
+            }
+            .note-szymon {
+                top: 4%;
+                right: 2%;
+            }
+            .note-klaudia {
+                bottom: 4%;
+                left: 2%;
+            }
+            .note-quote {
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin-bottom: 0.65rem;
+            }
+            .stage-step-labels {
+                gap: 1rem;
+                font-size: 0.62rem;
+            }
+            .stage-rule-track {
+                display: none;
+            }
+            .contact-sheet {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .mk-container {
+                padding: 0 1.5rem;
+            }
+            .mk-section {
+                padding: 4.5rem 0;
+            }
+            .kpi-ledger {
+                grid-template-columns: 1fr;
+            }
+            .kpi-card {
+                padding: 2rem 0;
+                border-right: none;
+                border-bottom: 1px solid var(--rule);
+            }
+            .kpi-card:last-child {
+                border-bottom: none;
+            }
+            .age-grid {
+                gap: 0.75rem;
+            }
+        }
+
+        /* =========================================
+           PRINT / SAVE AS PDF — CURATED 2-PAGE A4
+        ========================================= */
+        @page {
+            size: A4 portrait;
+            margin: 11mm 13mm;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html {
+                font-size: 10.5px !important;
+            }
+            body.media-kit-page {
+                background: #FFFFFF !important;
+            }
+            .sticky-header,
+            .mk-scroll-hint,
+            .stage-footer-bar,
+            .stage-meta-top,
+            .mk-actions,
+            .person-pin {
+                display: none !important;
+            }
+            .mk-container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+
+            /* Page 1: Masthead + Duo + Insights */
+            .print-wordmark {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: baseline;
+                padding-bottom: 7px;
+                margin-bottom: 12px;
+                border-bottom: 1px solid var(--ink);
+            }
+            .print-wordmark-logo {
+                font-family: var(--serif);
+                font-size: 1.45rem;
+                font-weight: 700;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+            }
+            .print-wordmark-tag {
+                font-family: var(--sans);
+                font-size: 0.75rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--ink-muted);
+            }
+            .mk-masthead {
+                padding: 0 0 14px !important;
+            }
+            .mk-masthead-grid {
+                display: grid !important;
+                grid-template-columns: 1fr 1.15fr !important;
+                gap: 20px !important;
+                align-items: end !important;
+            }
+            .mk-title {
+                font-size: 3rem !important;
+            }
+            .mk-lead {
+                font-size: 0.95rem !important;
+                line-height: 1.5 !important;
+                margin: 0 !important;
+            }
+            .mk-lead-col {
+                padding-bottom: 0 !important;
+            }
+
+            /* Duo Spread: Portrait left + 2 stacked editorial notes right */
+            .story-scroll-track {
+                height: auto !important;
+                background: var(--paper-warm) !important;
+                border-top: 1px solid var(--rule) !important;
+                border-bottom: 1px solid var(--rule) !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .story-sticky-stage {
+                position: static !important;
+                height: auto !important;
+                max-width: 100% !important;
+                padding: 14px 16px !important;
+            }
+            .portrait-stage-wrapper {
+                display: grid !important;
+                grid-template-columns: 148px 1fr !important;
+                grid-template-rows: auto auto !important;
+                column-gap: 16px !important;
+                row-gap: 10px !important;
+                align-items: start !important;
+                margin: 0 !important;
+            }
+            .portrait-frame {
+                grid-column: 1 !important;
+                grid-row: 1 / span 2 !important;
+                width: 148px !important;
+                max-height: none !important;
+            }
+            .portrait-frame img {
+                transform: none !important;
+            }
+            .editorial-note {
+                position: static !important;
+                opacity: 1 !important;
+                transform: none !important;
+                width: 100% !important;
+                padding: 10px 13px !important;
+                border: 1px solid var(--rule-dark) !important;
+                background: #FFFFFF !important;
+            }
+            .editorial-note::before,
+            .editorial-note::after {
+                display: none !important;
+            }
+            .note-szymon {
+                grid-column: 2 !important;
+                grid-row: 1 !important;
+            }
+            .note-klaudia {
+                grid-column: 2 !important;
+                grid-row: 2 !important;
+            }
+            .note-index {
+                padding-bottom: 5px !important;
+                margin-bottom: 6px !important;
+            }
+            .note-name {
+                font-size: 1.15rem !important;
+            }
+            .note-quote {
+                font-size: 0.92rem !important;
+                line-height: 1.45 !important;
+                margin-bottom: 6px !important;
+            }
+            .note-footnote {
+                font-size: 0.68rem !important;
+            }
+
+            /* Insights Section on Page 1 */
+            .mk-section {
+                padding: 20px 0 14px !important;
+                border-bottom: none !important;
+            }
+            .mk-section-head {
+                padding-bottom: 10px !important;
+            }
+            .mk-section-title {
+                font-size: 2rem !important;
+                margin-top: 3px !important;
+            }
+            .kpi-ledger {
+                display: grid !important;
+                grid-template-columns: repeat(4, 1fr) !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .kpi-card {
+                opacity: 1 !important;
+                transform: none !important;
+                padding: 14px 12px !important;
+                border-bottom: none !important;
+                border-right: 1px solid var(--rule) !important;
+            }
+            .kpi-card:first-child {
+                padding-left: 0 !important;
+            }
+            .kpi-card:last-child {
+                border-right: none !important;
+                padding-right: 0 !important;
+            }
+            .kpi-top {
+                margin-bottom: 8px !important;
+            }
+            .kpi-value {
+                font-size: 2.15rem !important;
+                margin-bottom: 6px !important;
+            }
+            .kpi-subtext {
+                font-size: 0.78rem !important;
+                line-height: 1.4 !important;
+            }
+
+            .dossier-spread {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                margin-top: 18px !important;
+                gap: 0 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .dossier-col {
+                padding-right: 20px !important;
+                border-right: 1px solid var(--rule) !important;
+            }
+            .dossier-col:last-child {
+                padding-right: 0 !important;
+                padding-left: 20px !important;
+                border-right: none !important;
+            }
+            .dossier-subhead {
+                padding-bottom: 6px !important;
+                margin-bottom: 12px !important;
+            }
+            .dossier-subhead h3 {
+                font-size: 1.25rem !important;
+            }
+            .bar-list {
+                gap: 10px !important;
+                margin-bottom: 16px !important;
+            }
+            .bar-item-top {
+                margin-bottom: 4px !important;
+            }
+            .handle-item {
+                padding: 7px 0 !important;
+            }
+            .gender-big {
+                font-size: 1.65rem !important;
+            }
+            .gender-rule {
+                margin-bottom: 14px !important;
+            }
+            .age-grid {
+                padding: 10px 0 !important;
+                margin-bottom: 10px !important;
+                gap: 10px !important;
+            }
+            .age-bar-wrap {
+                height: 48px !important;
+                margin-bottom: 6px !important;
+            }
+            .editorial-insight-caption {
+                font-size: 0.9rem !important;
+                line-height: 1.45 !important;
+            }
+
+            /* Page 2: Visual Proof, Clients, Collaborations & Contact */
+            #section-work {
+                break-before: page;
+                page-break-before: always;
+                padding-top: 0 !important;
+            }
+            .contact-sheet {
+                display: grid !important;
+                grid-template-columns: 0.8fr 1.5fr 0.8fr !important;
+                gap: 12px !important;
+                margin-top: 16px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .contact-caption {
+                margin-top: 6px !important;
+                padding-top: 5px !important;
+            }
+            .partners-strip {
+                margin-top: 18px !important;
+                padding-top: 14px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .partners-list {
+                margin-top: 8px !important;
+                font-size: 1.1rem !important;
+                column-gap: 18px !important;
+                row-gap: 6px !important;
+            }
+            #section-collaborate {
+                background-color: var(--paper-warm) !important;
+                padding: 18px 16px !important;
+                margin-top: 14px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .services-grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 18px !important;
+                margin-top: 16px !important;
+            }
+            .service-item {
+                padding-top: 10px !important;
+            }
+            .service-num {
+                margin-bottom: 6px !important;
+            }
+            .service-item h3 {
+                font-size: 1.2rem !important;
+                margin-bottom: 6px !important;
+            }
+            .service-item p {
+                font-size: 0.85rem !important;
+                line-height: 1.5 !important;
+            }
+            .mk-closing {
+                padding: 20px 0 12px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .mk-closing h2 {
+                font-size: 2rem !important;
+                margin: 6px auto 8px !important;
+            }
+            .mk-closing p {
+                margin-bottom: 0 !important;
+            }
+            .site-footer {
+                padding: 12px 0 0 !important;
+                margin-top: 10px !important;
+                border-top: 1px solid var(--rule-dark) !important;
+            }
+            .footer-inner {
+                flex-direction: row !important;
+                justify-content: space-between !important;
+            }
+        }
+    </style>
+</head>
+<body class="media-kit-page">
+
+    <header class="sticky-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">STAYDITORIAL</a>
+            <nav class="desktop-nav">
+                <a href="about.html">About</a>
+                <a href="mailto:hi@stayditorial.com">Contact</a>
+                <a href="https://instagram.com/stayditorial" target="_blank" rel="noopener">Instagram</a>
+            </nav>
+            <button id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+        <nav id="mobile-nav" class="mobile-nav" aria-hidden="true">
+            <a href="about.html">About</a>
+            <a href="mailto:hi@stayditorial.com">Contact</a>
+            <a href="https://instagram.com/stayditorial" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Masthead -->
+        <section class="mk-masthead">
+            <div class="mk-container">
+                <div class="print-wordmark" aria-hidden="true">
+                    <span class="print-wordmark-logo">STAYDITORIAL</span>
+                    <span class="print-wordmark-tag">Media Kit &amp; Portfolio &middot; 2026</span>
+                </div>
+
+                <div class="mk-masthead-grid">
+                    <div>
+                        <h1 class="mk-title">Klaudia &amp; Szymon</h1>
+                    </div>
+                    <div class="mk-lead-col">
+                        <p class="mk-lead">
+                            An automotive engineer and an airline analyst based in London. We spend our weeks solving spreadsheets and battery packs &mdash; and our weekends, holidays, and golden hours photographing places worth travelling for.
+                        </p>
+                        <span class="mk-scroll-hint">Scroll to Meet Us &nbsp;&darr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01. Scroll-Driven Couple Portrait & Editorial Callout Notes -->
+        <section class="story-scroll-track" id="story-track" aria-label="Meet Klaudia and Szymon">
+            <div class="story-sticky-stage">
+                <div class="stage-meta-top">
+                    <span>01 / The Duo</span>
+                    <span>London, UK</span>
+                </div>
+
+                <div class="portrait-stage-wrapper">
+                    <div class="portrait-frame">
+                        <img src="images/mediakit-portrait.jpg" alt="Klaudia and Szymon in a London cafe" id="couple-portrait" fetchpriority="high">
+                        <span class="person-pin pin-szymon" id="hotspot-szymon" aria-hidden="true"></span>
+                        <span class="person-pin pin-klaudia" id="hotspot-klaudia" aria-hidden="true"></span>
+                    </div>
+
+                    <!-- Szymon's Editorial Note (reveals first on scroll) -->
+                    <article class="editorial-note note-szymon" id="cloud-szymon">
+                        <div class="note-index">
+                            <span class="note-name">Szymon</span>
+                            <span class="note-role-code">01 — Engineer &amp; Lens</span>
+                        </div>
+                        <p class="note-quote">
+                            &ldquo;Engineer and project manager working with cars and batteries. I&rsquo;m the one carrying too many lenses, obsessing over straight architectural lines, and quietly waiting twenty minutes for the light to hit a wall just right.&rdquo;
+                        </p>
+                        <p class="note-footnote">Automotive &amp; EV Batteries &middot; Project Management</p>
+                    </article>
+
+                    <!-- Klaudia's Editorial Note (reveals second as you keep scrolling) -->
+                    <article class="editorial-note note-klaudia" id="cloud-klaudia">
+                        <div class="note-index">
+                            <span class="note-name">Klaudia</span>
+                            <span class="note-role-code">02 — Analyst &amp; Planner</span>
+                        </div>
+                        <p class="note-quote">
+                            &ldquo;Analyst at an airline with an unapologetic love for planes, travel, and colour-coded itineraries. Compulsive planner &mdash; I&rsquo;ve already mapped out sunrise times, the best breakfast table, and every shot before we unpack.&rdquo;
+                        </p>
+                        <p class="note-footnote">Airline Analyst &middot; Planes &amp; Travel &middot; Compulsive Planner</p>
+                    </article>
+                </div>
+
+                <div class="stage-footer-bar" aria-hidden="true">
+                    <div class="stage-step-labels">
+                        <span class="active" id="step-dot-0">Portrait</span>
+                        <span id="step-dot-1">01. Szymon</span>
+                        <span id="step-dot-2">02. Klaudia</span>
+                    </div>
+                    <div class="stage-rule-track">
+                        <div class="stage-rule-fill" id="story-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. Verified Instagram Insights Ledger (Synced live with Google Sheet) -->
+        <section class="mk-section" id="metrics-section">
+            <div class="mk-container">
+                <div class="mk-section-head">
+                    <div>
+                        <p class="mk-kicker">02 / @para_lata Insights</p>
+                        <h2 class="mk-section-title">The Community</h2>
+                    </div>
+                    <div class="mk-verified-stamp" id="meta-status-text">
+                        Verified Instagram Insights &bull; Dec 2026
+                    </div>
+                </div>
+
+                <!-- 4-Column Hairline KPI Ledger -->
+                <div class="kpi-ledger">
+                    <div class="kpi-card" data-delay="0" id="card-followers_total">
+                        <div class="kpi-top">
+                            <span class="kpi-label">@para_lata Followers</span>
+                            <span class="kpi-delta">+245 / mo</span>
+                        </div>
+                        <div class="kpi-value" data-target="14303" data-suffix="+" data-format="compact">14,300+</div>
+                        <p class="kpi-subtext">An active, loyal lifestyle community built organically around London life and honest travel.</p>
+                    </div>
+
+                    <div class="kpi-card" data-delay="110" id="card-monthly_views">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Monthly Views</span>
+                            <span class="kpi-delta">Last 30 Days</span>
+                        </div>
+                        <div class="kpi-value" data-target="551400" data-suffix="+" data-format="compact">551,400+</div>
+                        <p class="kpi-subtext">Real 30-day organic views across Reels and stories &mdash; straight from Instagram Insights.</p>
+                    </div>
+
+                    <div class="kpi-card" data-delay="220" id="card-engagement_rate">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Engagement Rate (%)</span>
+                            <span class="kpi-delta">Verified Organic</span>
+                        </div>
+                        <div class="kpi-value" data-target="3.3" data-decimals="1" data-suffix="%">3.3%</div>
+                        <p class="kpi-subtext">Genuine conversation, saves, and DMs from readers who ask where we stayed and what we loved.</p>
+                    </div>
+
+                    <div class="kpi-card" data-delay="330" id="card-avg_reel_reach">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Avg. Post &amp; Reel Views</span>
+                            <span class="kpi-delta">336K Peak Reel</span>
+                        </div>
+                        <div class="kpi-value" data-target="59000" data-suffix="+" data-format="compact">59,000+</div>
+                        <p class="kpi-subtext">Consistent organic discovery &mdash; because good storytelling travels far beyond follower count.</p>
+                    </div>
+                </div>
+
+                <!-- Two-Column Editorial Dossier: Geography + Channels | Demographics -->
+                <div class="dossier-spread">
+                    <div class="dossier-col">
+                        <div class="dossier-subhead">
+                            <h3>Geographic Reach</h3>
+                            <span>Top Countries</span>
+                        </div>
+
+                        <div class="bar-list" id="geo-bars">
+                            <div id="row-market_1">
+                                <div class="bar-item-top">
+                                    <span class="market-label">Poland</span>
+                                    <span class="market-val">64.6%</span>
+                                </div>
+                                <div class="bar-track"><div class="bar-fill" data-width="64.6%"></div></div>
+                            </div>
+                            <div id="row-market_2">
+                                <div class="bar-item-top">
+                                    <span class="market-label">United Kingdom</span>
+                                    <span class="market-val">28.7%</span>
+                                </div>
+                                <div class="bar-track"><div class="bar-fill" data-width="28.7%"></div></div>
+                            </div>
+                            <div id="row-market_3">
+                                <div class="bar-item-top">
+                                    <span class="market-label">Germany, Spain &amp; Ireland</span>
+                                    <span class="market-val">2.2%</span>
+                                </div>
+                                <div class="bar-track"><div class="bar-fill" data-width="2.2%"></div></div>
+                            </div>
+                            <div id="row-market_4">
+                                <div class="bar-item-top">
+                                    <span class="market-label">Rest of World</span>
+                                    <span class="market-val">4.5%</span>
+                                </div>
+                                <div class="bar-track"><div class="bar-fill" data-width="4.5%"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="dossier-subhead" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0.75rem;">
+                            <h3>Our Two Accounts</h3>
+                            <span>Instagram</span>
+                        </div>
+                        <div class="channel-table">
+                            <a href="https://instagram.com/para_lata" target="_blank" rel="noopener" class="handle-item" id="channel-paralata">
+                                <div>
+                                    <span class="handle-name">@para_lata</span>
+                                    <span class="handle-desc">Lifestyle &amp; Engaged Community</span>
+                                </div>
+                                <div class="handle-stat">
+                                    <strong class="channel-count">14,300+</strong>
+                                    <span>Followers</span>
+                                </div>
+                            </a>
+                            <a href="https://instagram.com/stayditorial" target="_blank" rel="noopener" class="handle-item" id="channel-stayditorial">
+                                <div>
+                                    <span class="handle-name">@stayditorial</span>
+                                    <span class="handle-desc">Curated Visual Portfolio</span>
+                                </div>
+                                <div class="handle-stat">
+                                    <strong class="channel-count" style="font-family: var(--serif); font-style: italic; font-size: 1.05rem;">Portfolio</strong>
+                                    <span>Visual Archive</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="dossier-col">
+                        <div class="dossier-subhead">
+                            <h3>Who&rsquo;s Reading</h3>
+                            <span>Gender &amp; Age</span>
+                        </div>
+
+                        <div class="gender-split-numbers">
+                            <div class="gender-big">91.7%<small>Women</small></div>
+                            <div class="gender-big" style="color: var(--ink-muted);">8.3%<small>Men</small></div>
+                        </div>
+                        <div class="gender-rule" aria-label="91.7% Women, 8.3% Men">
+                            <div class="gender-rule-women"></div>
+                            <div class="gender-rule-men"></div>
+                        </div>
+
+                        <div class="age-grid" id="age-bars">
+                            <div class="age-col">
+                                <div class="age-bar-wrap"><div class="age-bar" data-height="9%"></div></div>
+                                <span class="age-pct">3.6%</span>
+                                <span class="age-range">18–24</span>
+                            </div>
+                            <div class="age-col">
+                                <div class="age-bar-wrap"><div class="age-bar prime" data-height="81%"></div></div>
+                                <span class="age-pct">33.6%</span>
+                                <span class="age-range">25–34</span>
+                            </div>
+                            <div class="age-col">
+                                <div class="age-bar-wrap"><div class="age-bar prime" data-height="100%"></div></div>
+                                <span class="age-pct">41.6%</span>
+                                <span class="age-range">35–44</span>
+                            </div>
+                            <div class="age-col">
+                                <div class="age-bar-wrap"><div class="age-bar prime" data-height="43%"></div></div>
+                                <span class="age-pct">17.7%</span>
+                                <span class="age-range">45–54</span>
+                            </div>
+                            <div class="age-col">
+                                <div class="age-bar-wrap"><div class="age-bar" data-height="9%"></div></div>
+                                <span class="age-pct">3.5%</span>
+                                <span class="age-range">55+</span>
+                            </div>
+                        </div>
+
+                        <p class="editorial-insight-caption">
+                            92.9% of our readers are aged 25&ndash;54 &mdash; mostly women living between Poland and the UK who love London, weekend city breaks, great design, and honest recommendations they can trust.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Selected Visual Proof & Partnerships -->
+        <section class="mk-section" id="section-work">
+            <div class="mk-container">
+                <div class="mk-section-head">
+                    <div>
+                        <p class="mk-kicker">03 / Selected Work</p>
+                        <h2 class="mk-section-title">Visual Aesthetic &amp; Clients</h2>
+                    </div>
+                    <div class="mk-verified-stamp">
+                        Hospitality &bull; Architecture &bull; Lifestyle
+                    </div>
+                </div>
+
+                <div class="contact-sheet">
+                    <figure class="contact-item portrait">
+                        <img src="https://static.wixstatic.com/media/80ba55_f7e03baf43774d38a513bc8ca81cd34f~mv2.jpg" alt="The Standard Maldives Lagoon and Villas" loading="lazy" decoding="async">
+                        <figcaption class="contact-caption">
+                            <span>Fig. 01 &mdash; The Standard</span>
+                            <span>Maldives</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="contact-item landscape">
+                        <img src="images/DSC03124.JPG" alt="La Petite Ferme Pool and Valley View, Franschhoek" loading="lazy" decoding="async">
+                        <figcaption class="contact-caption">
+                            <span>Fig. 02 &mdash; La Petite Ferme</span>
+                            <span>Franschhoek</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="contact-item portrait">
+                        <img src="images/DSC02662.JPG" alt="Sanctuary Mandela Morning Editorial, Johannesburg" style="object-position: center 65%;" loading="lazy" decoding="async">
+                        <figcaption class="contact-caption">
+                            <span>Fig. 03 &mdash; Sanctuary Mandela</span>
+                            <span>Johannesburg</span>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="partners-strip">
+                    <p class="mk-kicker">Selected Recent Properties &amp; Brands</p>
+                    <div class="partners-list">
+                        <span>La Petite Ferme, South Africa</span>
+                        <span>Sanctuary Mandela, South Africa</span>
+                        <span>Masseria del Carboj, Sicily</span>
+                        <span>Relais Terre di Romanello, Sicily</span>
+                        <span>The Standard, Maldives</span>
+                        <span>Oase by 7 Star Lodges, South Africa</span>
+                        <span>The Orangery, London</span>
+                        <span>Chestnut Bakery, London</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Ways We Collaborate -->
+        <section class="mk-section" id="section-collaborate" style="background-color: var(--paper-warm);">
+            <div class="mk-container">
+                <div class="mk-section-head">
+                    <div>
+                        <p class="mk-kicker">04 / Partnerships</p>
+                        <h2 class="mk-section-title">Ways We Collaborate</h2>
+                    </div>
+                    <div class="mk-verified-stamp">
+                        Bespoke Commissions &amp; Press Stays
+                    </div>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-item">
+                        <span class="service-num">I.</span>
+                        <h3>Lived-In Photos &amp; Video</h3>
+                        <p>Natural-light stills and unrushed short-form video of your spaces, mornings, and quiet details &mdash; delivered ready for your website, socials, booking channels, and press, never stiff or over-staged.</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-num">II.</span>
+                        <h3>Shared With Our Audience</h3>
+                        <p>When a stay genuinely fits our readers, we share it across our community &mdash; bringing organic outreach, 550K+ monthly views, and genuine curiosity to your property.</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-num">III.</span>
+                        <h3>Tailored to Your Needs</h3>
+                        <p>No rigid off-the-shelf packages. We work closely with you to shape every shoot and deliverable around what your property actually needs &mdash; from a seasonal refresh to a full launch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Contact / Colophon -->
+        <section class="mk-closing">
+            <div class="mk-container">
+                <p class="mk-kicker">Say Hello</p>
+                <h2>Have a stay worth telling a story about?</h2>
+                <p>We live in London, pack light, plan obsessively, and shoot worldwide. Drop us a note &mdash; we&rsquo;d love to hear what you&rsquo;re building.</p>
+                <div class="mk-actions">
+                    <a href="mailto:hi@stayditorial.com?subject=Stayditorial%20Collaboration%20Inquiry" class="mk-btn solid">hi@stayditorial.com</a>
+                    <a href="index.html" class="mk-btn outline">View Full Archive</a>
+                    <button type="button" class="mk-btn outline" onclick="exportMediaKitPDF()">Save PDF Copy</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; STAYDITORIAL 2026</p>
+            <div class="footer-links">
+                <a href="mailto:hi@stayditorial.com">hi@stayditorial.com</a>
+                <a href="https://instagram.com/stayditorial" target="_blank" rel="noopener">@stayditorial</a>
+                <a href="https://instagram.com/para_lata" target="_blank" rel="noopener">@para_lata</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const nav = document.getElementById('mobile-nav');
+
+        btn.addEventListener('click', () => {
+            btn.classList.toggle('active');
+            const isExpanded = btn.classList.contains('active');
+            btn.setAttribute('aria-expanded', isExpanded);
+            nav.setAttribute('aria-hidden', !isExpanded);
+            nav.classList.toggle('open');
+        });
+
+        // 2. Scroll-Driven Portrait & Editorial Callout Notes
+        const storyTrack = document.getElementById('story-track');
+        const cloudSzymon = document.getElementById('cloud-szymon');
+        const cloudKlaudia = document.getElementById('cloud-klaudia');
+        const hotspotSzymon = document.getElementById('hotspot-szymon');
+        const hotspotKlaudia = document.getElementById('hotspot-klaudia');
+        const portraitImg = document.getElementById('couple-portrait');
+        const stepDot0 = document.getElementById('step-dot-0');
+        const stepDot1 = document.getElementById('step-dot-1');
+        const stepDot2 = document.getElementById('step-dot-2');
+        const progressFill = document.getElementById('story-progress-fill');
+
+        function smoothstep(edge0, edge1, x) {
+            const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+            return t * t * (3 - 2 * t);
+        }
+
+        function updateStoryOnScroll() {
+            if (!storyTrack) return;
+            const rect = storyTrack.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+
+            // Continuous zoom-IN from before entering viewport until completely off screen
+            const totalTravel = rect.height + viewportHeight;
+            const fullProgress = Math.max(0, Math.min(1, (viewportHeight - rect.top) / totalTravel));
+            const scale = 1.00 + (fullProgress * 0.14);
+            portraitImg.style.transform = `scale(${scale.toFixed(4)})`;
+
+            // Sticky-phase progress (0 when pinned at top, 1 when unpinning)
+            const scrollableDistance = rect.height - viewportHeight;
+            if (scrollableDistance <= 0) return;
+
+            const rawProgress = -rect.top / scrollableDistance;
+            const progress = Math.max(0, Math.min(1, rawProgress));
+            if (progressFill) progressFill.style.width = `${(progress * 100).toFixed(1)}%`;
+
+            const isMobile = window.innerWidth <= 820;
+
+            // Smooth continuous fade from transparency (zero jump)
+            const szymonOpacity = isMobile
+                ? smoothstep(0.04, 0.28, progress)
+                : smoothstep(0.08, 0.30, progress);
+            const klaudiaOpacity = isMobile
+                ? smoothstep(0.36, 0.64, progress)
+                : smoothstep(0.40, 0.64, progress);
+
+            cloudSzymon.style.opacity = szymonOpacity.toFixed(3);
+            cloudSzymon.style.pointerEvents = szymonOpacity > 0.5 ? 'auto' : 'none';
+            hotspotSzymon.style.opacity = szymonOpacity.toFixed(3);
+
+            cloudKlaudia.style.opacity = klaudiaOpacity.toFixed(3);
+            cloudKlaudia.style.pointerEvents = klaudiaOpacity > 0.5 ? 'auto' : 'none';
+            hotspotKlaudia.style.opacity = klaudiaOpacity.toFixed(3);
+
+            stepDot0.classList.toggle('active', szymonOpacity < 0.5);
+            stepDot1.classList.toggle('active', szymonOpacity >= 0.5 && klaudiaOpacity < 0.5);
+            stepDot2.classList.toggle('active', klaudiaOpacity >= 0.5);
+        }
+
+        let scrollTicking = false;
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(() => {
+                    updateStoryOnScroll();
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        }, { passive: true });
+        updateStoryOnScroll();
+
+        // 3. Live Google Sheet Sync (Fetches latest metrics directly from your Google Sheet)
+        const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/13WYIEZocMHNnjqXjK91AbGqB-q-dWvDdWHdYeuCtoJ8/export?format=csv';
+
+        function parseCSVLine(line) {
+            const cols = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    inQuotes = !inQuotes;
+                } else if (ch === ',' && !inQuotes) {
+                    cols.push(current.trim());
+                    current = '';
+                } else {
+                    current += ch;
+                }
+            }
+            cols.push(current.trim());
+            return cols;
+        }
+
+        async function syncFromGoogleSheet() {
+            try {
+                const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: 'no-store' });
+                if (!res.ok) return;
+                const csvText = await res.text();
+                const lines = csvText.split(/\r?\n/).filter(Boolean);
+
+                const rowsByKey = {};
+                for (let i = 1; i < lines.length; i++) {
+                    const [key, label, value, badge] = parseCSVLine(lines[i]);
+                    if (key) rowsByKey[key] = { label, value, badge };
+                }
+
+                // Top 4 KPI numbers
+                ['followers_total', 'monthly_views', 'engagement_rate', 'avg_reel_reach'].forEach((key) => {
+                    const row = rowsByKey[key];
+                    const card = document.getElementById(`card-${key}`);
+                    if (row && card) {
+                        const labelEl = card.querySelector('.kpi-label');
+                        const deltaEl = card.querySelector('.kpi-delta');
+                        const valEl = card.querySelector('.kpi-value');
+                        if (labelEl && row.label) labelEl.textContent = row.label;
+                        if (deltaEl && row.badge) deltaEl.textContent = row.badge;
+                        const num = parseFloat(String(row.value).replace(/,/g, ''));
+                        if (valEl && !isNaN(num)) valEl.dataset.target = num;
+                    }
+                });
+
+                // Audience countries
+                ['market_1', 'market_2', 'market_3', 'market_4'].forEach((key) => {
+                    const row = rowsByKey[key];
+                    const rowEl = document.getElementById(`row-${key}`);
+                    if (row && rowEl) {
+                        const labelEl = rowEl.querySelector('.market-label');
+                        const valEl = rowEl.querySelector('.market-val');
+                        const fillEl = rowEl.querySelector('.bar-fill');
+                        const pct = parseFloat(String(row.value).replace(/[^0-9.]/g, ''));
+                        if (labelEl && row.label) labelEl.textContent = row.label;
+                        if (!isNaN(pct)) {
+                            if (valEl) valEl.textContent = `${pct}%`;
+                            if (fillEl) fillEl.dataset.width = `${pct}%`;
+                        }
+                    }
+                });
+
+                // Individual channels (@stayditorial stays Portfolio label, never follower count)
+                const stayRow = rowsByKey['stayditorial_followers'];
+                const stayCard = document.getElementById('channel-stayditorial');
+                if (stayRow && stayCard) {
+                    const descEl = stayCard.querySelector('.handle-desc');
+                    if (descEl && stayRow.badge) descEl.textContent = stayRow.badge;
+                }
+
+                const paraRow = rowsByKey['paralata_followers'];
+                const paraCard = document.getElementById('channel-paralata');
+                if (paraRow && paraCard) {
+                    const countEl = paraCard.querySelector('.channel-count');
+                    const descEl = paraCard.querySelector('.handle-desc');
+                    const num = parseInt(String(paraRow.value).replace(/,/g, ''), 10);
+                    if (countEl && !isNaN(num)) countEl.textContent = `${floorToHundred(num).toLocaleString('en-US')}+`;
+                    if (descEl && paraRow.badge) descEl.textContent = paraRow.badge;
+                }
+
+                // Stamp text
+                const updatedRow = rowsByKey['last_updated'];
+                const statusText = document.getElementById('meta-status-text');
+                if (updatedRow && updatedRow.value && statusText) {
+                    statusText.textContent = updatedRow.value;
+                }
+            } catch (_) {
+                // Uses built-in verified snapshot if offline
+            }
+        }
+
+        function floorToHundred(value) {
+            return value >= 100 ? Math.floor(value / 100) * 100 : Math.floor(value);
+        }
+
+        function formatNumber(value, format, decimals, suffix, applyFloor = false) {
+            if (decimals > 0) return value.toFixed(decimals) + suffix;
+            const rounded = applyFloor ? floorToHundred(value) : Math.round(value);
+            if (format === 'compact' && rounded >= 1000000) {
+                return (rounded / 1000000).toFixed(2) + 'M' + suffix;
+            }
+            return rounded.toLocaleString('en-US') + suffix;
+        }
+
+        function animateCounter(el) {
+            const rawTarget = parseFloat(el.dataset.target || '0');
+            const suffix = el.dataset.suffix || '';
+            const format = el.dataset.format || 'standard';
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const target = decimals === 0 ? floorToHundred(rawTarget) : rawTarget;
+            const duration = 1800;
+            const startTime = performance.now();
+
+            function tick(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                el.textContent = formatNumber(target * eased, format, decimals, suffix, false);
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    el.textContent = formatNumber(target, format, decimals, suffix, false);
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function prepareForPrint() {
+            if (!metricsSection) return;
+            metricsAnimated = true;
+            metricsSection.querySelectorAll('.kpi-card').forEach((card) => {
+                card.classList.add('in-view');
+                const el = card.querySelector('.kpi-value');
+                if (el) {
+                    const rawTarget = parseFloat(el.dataset.target || '0');
+                    const suffix = el.dataset.suffix || '';
+                    const format = el.dataset.format || 'standard';
+                    const decimals = parseInt(el.dataset.decimals || '0', 10);
+                    el.textContent = formatNumber(rawTarget, format, decimals, suffix, decimals === 0);
+                }
+            });
+            metricsSection.querySelectorAll('.bar-fill').forEach((bar) => {
+                bar.style.width = bar.dataset.width;
+            });
+            metricsSection.querySelectorAll('.age-bar').forEach((bar) => {
+                bar.style.height = bar.dataset.height;
+            });
+        }
+
+        window.addEventListener('beforeprint', prepareForPrint);
+
+        async function exportMediaKitPDF() {
+            await sheetSyncPromise;
+            prepareForPrint();
+            // Ensure lazy-loaded contact sheet photos are decoded before print dialog
+            document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+                img.loading = 'eager';
+            });
+            setTimeout(() => window.print(), 150);
+        }
+
+        let metricsAnimated = false;
+        const metricsSection = document.getElementById('metrics-section');
+        const sheetSyncPromise = syncFromGoogleSheet();
+
+        const metricsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(async (entry) => {
+                if (entry.isIntersecting && !metricsAnimated) {
+                    metricsAnimated = true;
+                    await sheetSyncPromise;
+
+                    metricsSection.querySelectorAll('.kpi-card').forEach((card) => {
+                        const delay = parseInt(card.dataset.delay || '0', 10);
+                        setTimeout(() => {
+                            card.classList.add('in-view');
+                            const counterEl = card.querySelector('.kpi-value');
+                            if (counterEl) animateCounter(counterEl);
+                        }, delay);
+                    });
+
+                    setTimeout(() => {
+                        metricsSection.querySelectorAll('.bar-fill').forEach((bar) => {
+                            bar.style.width = bar.dataset.width;
+                        });
+                        metricsSection.querySelectorAll('.age-bar').forEach((bar) => {
+                            bar.style.height = bar.dataset.height;
+                        });
+                    }, 250);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        if (metricsSection) metricsObserver.observe(metricsSection);
+    </script>
+</body>
+</html>
