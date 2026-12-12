@@ -14,12 +14,199 @@
     <meta property="og:description" content="London-based creative duo crafting editorial photography and visual stories for boutique hotels and heritage stays worldwide.">
     <meta property="og:image" content="https://stayditorial.com/images/og-cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="style.css?v=23">
+    <link rel="stylesheet" href="style.css?v=37">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Editorial About Page — aligned with Media Kit palette, typography & rules */
+        :root {
+            --paper: #FAF9F6;
+            --paper-warm: #F2EFE9;
+            --ink: #161616;
+            --ink-soft: #4A4640;
+            --ink-muted: #787268;
+            --rule: #DFDBD3;
+            --rule-dark: #161616;
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body.about-page {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+        }
+
+        .about-editorial {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 4.5rem 3rem 6.5rem;
+        }
+
+        .about-kicker {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin: 0 0 1.25rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .about-title {
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 4.8vw, 4.6rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin: 0 0 2.25rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid var(--rule-dark);
+        }
+
+        .about-body p {
+            font-family: var(--sans);
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--ink-soft);
+            font-weight: 300;
+            margin: 0 0 1.45rem;
+        }
+
+        .about-body p:first-child {
+            font-family: var(--serif);
+            font-size: 1.28rem;
+            line-height: 1.65;
+            color: var(--ink);
+            font-weight: 400;
+            margin-bottom: 1.75rem;
+        }
+
+        .about-meta-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--rule);
+        }
+
+        .about-meta-label {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 0.45rem;
+            font-weight: 500;
+        }
+
+        .about-meta-val {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.08rem;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .about-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-top: 2.5rem;
+        }
+
+        .about-btn {
+            display: inline-block;
+            padding: 0.95rem 2rem;
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 0;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .about-btn.solid {
+            background: var(--ink);
+            color: var(--paper);
+            border: 1px solid var(--ink);
+        }
+
+        .about-btn.solid:hover {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .about-btn.outline {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+        }
+
+        .about-btn.outline:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .about-figure {
+            margin: 0;
+        }
+
+        .about-figure img {
+            width: 100%;
+            display: block;
+            border-radius: 0;
+            box-shadow: none;
+            object-fit: cover;
+            aspect-ratio: 2 / 3;
+        }
+
+        .about-figcaption {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.85rem;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--rule);
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        @media (max-width: 960px) {
+            .about-editorial {
+                padding: 3.5rem 2rem 5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .about-editorial {
+                padding: 2.75rem 1.5rem 4rem;
+            }
+            .about-meta-row {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+        }
+    </style>
 </head>
-<body>
+<body class="about-page">
 
     <header class="sticky-header">
         <div class="header-inner">
@@ -40,17 +227,44 @@
         </nav>
     </header>
 
-    <main class="about-section">
-        <section class="about-hero">
-            <div class="about-hero-left">
-                <h1 class="hero-title">About Us</h1>
-                <p class="hero-intro">Hi! We are Klaudia and Szymon, the creative duo behind @para_lata &amp; @stayditorial. Specializing in luxury slow travel and editorial storytelling, we translate the soul of a destination into a visual narrative.</p>
-                <p class="hero-intro" style="margin-top: 1.5rem;">From the historic serenity of Sanctuary Mandela to the refined landscapes of La Petite Ferme, our work focuses on the quiet, sophisticated moments that define a guest’s experience.</p>
-                <p class="hero-intro" style="margin-top: 1.5rem;">Based in London and working worldwide, we partner with heritage brands and boutique hotels to craft timeless content that resonates with the modern, conscious traveler.</p>
+    <main class="about-editorial">
+        <section class="about-grid">
+            <div class="about-text-col">
+                <p class="about-kicker">The Duo &mdash; London, UK</p>
+                <h1 class="about-title">About Us</h1>
+                <div class="about-body">
+                    <p>Hi! We are Klaudia and Szymon, the London-based creative duo behind @stayditorial and @para_lata.</p>
+                    <p>Specializing in editorial hotel photography and visual storytelling, we focus on the quiet, lived-in moments that define a guest&rsquo;s stay &mdash; natural morning light, architectural lines, and the atmosphere that makes a place unforgettable.</p>
+                    <p>From the historic serenity of Sanctuary Mandela to the vineyards of La Petite Ferme and the coastlines of Sicily and the Maldives, we partner with boutique hotels and heritage stays worldwide to craft timeless photography and visual stories.</p>
+                </div>
+
+                <div class="about-meta-row">
+                    <div>
+                        <span class="about-meta-label">Base &amp; Availability</span>
+                        <span class="about-meta-val">London, UK &amp; Worldwide</span>
+                    </div>
+                    <div>
+                        <span class="about-meta-label">Instagram</span>
+                        <span class="about-meta-val">
+                            <a href="https://instagram.com/stayditorial" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">@stayditorial</a> &middot;
+                            <a href="https://instagram.com/para_lata" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">@para_lata</a>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="about-actions">
+                    <a href="mailto:hi@stayditorial.com" class="about-btn solid">hi@stayditorial.com</a>
+                    <a href="index.html" class="about-btn outline">View Gallery</a>
+                </div>
             </div>
-            <div class="about-hero-right">
-                <img src="images/about-us.jpg?v=1" alt="Klaudia and Szymon" class="about-image">
-            </div>
+
+            <figure class="about-figure">
+                <img src="images/about-us.jpg?v=1" alt="Klaudia and Szymon in London">
+                <figcaption class="about-figcaption">
+                    <span>Klaudia &amp; Szymon</span>
+                    <span>London, UK</span>
+                </figcaption>
+            </figure>
         </section>
     </main>
 
