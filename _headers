@@ -3,3 +3,9 @@
 
 /mediakit.html
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/index_layer_grid_working
+  X-Robots-Tag: noindex, nofollow
+
+/index_layer_grid_working.html
+  X-Robots-Tag: noindex, nofollow
