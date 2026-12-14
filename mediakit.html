@@ -187,13 +187,13 @@
         }
 
         .pin-szymon {
-            top: 32%;
-            right: 20%;
+            top: 58%;
+            right: 16%;
         }
 
         .pin-klaudia {
-            top: 35%;
-            left: 32%;
+            top: 56%;
+            left: 26%;
         }
 
         /* Editorial Margin Callout Notes (Smooth pure-opacity emergence, zero jump) */
@@ -455,6 +455,27 @@
             color: var(--ink-muted);
             font-weight: 300;
             margin: 0;
+        }
+
+        .kpi-sources {
+            margin-top: 0.65rem;
+            font-size: 0.68rem;
+            line-height: 1.55;
+            letter-spacing: 0.04em;
+            color: var(--ink-muted);
+        }
+
+        .kpi-sources a {
+            color: var(--ink-soft);
+            text-decoration: underline;
+            text-decoration-color: var(--rule);
+            text-underline-offset: 2px;
+            transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        }
+
+        .kpi-sources a:hover {
+            color: var(--ink);
+            text-decoration-color: var(--ink);
         }
 
         /* Editorial Two-Column Audience Spread */
@@ -1178,6 +1199,11 @@
                 font-size: 0.76rem !important;
                 line-height: 1.35 !important;
             }
+            .kpi-sources {
+                margin-top: 4px !important;
+                font-size: 0.62rem !important;
+                line-height: 1.35 !important;
+            }
 
             .dossier-spread {
                 display: grid !important;
@@ -1456,10 +1482,16 @@
                     <div class="kpi-card" data-delay="220" id="card-engagement_rate">
                         <div class="kpi-top">
                             <span class="kpi-label">Engagement Rate (%)</span>
-                            <span class="kpi-delta">Verified Organic</span>
+                            <span class="kpi-delta">Est. Range</span>
                         </div>
-                        <div class="kpi-value" data-target="3.3" data-decimals="1" data-suffix="%">3.3%</div>
+                        <div class="kpi-value" data-target="3.3–12" data-decimals="1" data-suffix="%">3.3&ndash;12%</div>
                         <p class="kpi-subtext">Genuine conversation, saves, and DMs from readers who ask where we stayed and what we loved.</p>
+                        <div class="kpi-sources">
+                            <span>Sources:</span>
+                            <a href="https://hypeauditor.com/free-tools/instagram-engagement-calculator/?username=para_lata" target="_blank" rel="noopener">HypeAuditor (3.3%)</a> &middot;
+                            <a href="https://collabstr.com/instagram-engagement-rate/para_lata" target="_blank" rel="noopener">Collabstr (6.6%)</a> &middot;
+                            <a href="https://www.instagram.com/para_lata/" target="_blank" rel="noopener">Recent Posts (~12%)</a>
+                        </div>
                     </div>
 
                     <div class="kpi-card" data-delay="330" id="card-avg_reel_reach">
@@ -1831,8 +1863,15 @@
                         const valEl = card.querySelector('.kpi-value');
                         if (labelEl && row.label) labelEl.textContent = row.label;
                         if (deltaEl && row.badge) deltaEl.textContent = row.badge;
-                        const num = parseFloat(String(row.value).replace(/,/g, ''));
-                        if (valEl && !isNaN(num)) valEl.dataset.target = num;
+                        if (valEl && row.value) {
+                            const rawVal = String(row.value).trim();
+                            if (/[-–]/.test(rawVal)) {
+                                valEl.dataset.target = rawVal;
+                            } else {
+                                const num = parseFloat(rawVal.replace(/,/g, ''));
+                                if (!isNaN(num)) valEl.dataset.target = num;
+                            }
+                        }
                     }
                 });
 
@@ -1895,14 +1934,45 @@
             return rounded.toLocaleString('en-US') + suffix;
         }
 
+        function formatRangePart(val, hasDecimal) {
+            return hasDecimal ? val.toFixed(1) : Math.round(val).toString();
+        }
+
         function animateCounter(el) {
-            const rawTarget = parseFloat(el.dataset.target || '0');
+            const rawAttr = String(el.dataset.target || '0').trim();
             const suffix = el.dataset.suffix || '';
             const format = el.dataset.format || 'standard';
             const decimals = parseInt(el.dataset.decimals || '0', 10);
-            const target = decimals === 0 ? floorToHundred(rawTarget) : rawTarget;
             const duration = 1800;
             const startTime = performance.now();
+
+            // Support range values like "3.3–12" or "3.3-12"
+            const rangeMatch = rawAttr.match(/^([0-9.]+)\s*[-–]\s*([0-9.]+)$/);
+            if (rangeMatch) {
+                const minTarget = parseFloat(rangeMatch[1]);
+                const maxTarget = parseFloat(rangeMatch[2]);
+                const minDec = rangeMatch[1].includes('.');
+                const maxDec = rangeMatch[2].includes('.');
+
+                function tickRange(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                    const curMin = formatRangePart(minTarget * eased, minDec);
+                    const curMax = formatRangePart(maxTarget * eased, maxDec);
+                    el.textContent = `${curMin}\u2013${curMax}${suffix}`;
+                    if (progress < 1) {
+                        requestAnimationFrame(tickRange);
+                    } else {
+                        el.textContent = `${rangeMatch[1]}\u2013${rangeMatch[2]}${suffix}`;
+                    }
+                }
+                requestAnimationFrame(tickRange);
+                return;
+            }
+
+            const rawTarget = parseFloat(rawAttr);
+            const target = decimals === 0 ? floorToHundred(rawTarget) : rawTarget;
 
             function tick(now) {
                 const elapsed = now - startTime;
@@ -1925,11 +1995,17 @@
                 card.classList.add('in-view');
                 const el = card.querySelector('.kpi-value');
                 if (el) {
-                    const rawTarget = parseFloat(el.dataset.target || '0');
+                    const rawAttr = String(el.dataset.target || '0').trim();
                     const suffix = el.dataset.suffix || '';
                     const format = el.dataset.format || 'standard';
                     const decimals = parseInt(el.dataset.decimals || '0', 10);
-                    el.textContent = formatNumber(rawTarget, format, decimals, suffix, decimals === 0);
+                    const rangeMatch = rawAttr.match(/^([0-9.]+)\s*[-–]\s*([0-9.]+)$/);
+                    if (rangeMatch) {
+                        el.textContent = `${rangeMatch[1]}\u2013${rangeMatch[2]}${suffix}`;
+                    } else {
+                        const rawTarget = parseFloat(rawAttr);
+                        el.textContent = formatNumber(rawTarget, format, decimals, suffix, decimals === 0);
+                    }
                 }
             });
             metricsSection.querySelectorAll('.bar-fill').forEach((bar) => {
